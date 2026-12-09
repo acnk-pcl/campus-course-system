@@ -17,7 +17,7 @@ def desktop(database_path, *, demo=False, check=False):
         import tkinter as tk
         from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg  # 验证 Tk 图表后端
     except ImportError as error:
-        raise RuleError("缺少 Tkinter 或 Matplotlib，请运行 setup.cmd。") from error
+        raise RuleError("缺少 Tkinter 或 Matplotlib，请先执行 pip install -r requirements.txt。") from error
     try:
         root = tk.Tk()
     except tk.TclError as error:
