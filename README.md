@@ -4,20 +4,14 @@
 
 ## Windows 启动
 
-安装带 Tcl/Tk 的 Python 3.12，在本目录打开 PowerShell，以普通用户身份运行。
+安装带 Tcl/Tk 的 Python 3.12+，在本目录打开 PowerShell，安装依赖后启动。
 
 ```powershell
-.\setup.cmd
+pip install -r requirements.txt
 .\start.cmd --demo
 ```
 
-安装脚本创建 `.venv` 并安装 Matplotlib。可以用 `.\start.cmd --check` 单独检查环境。如果 Python 不在命令搜索路径中，可以明确指定它。
-
-```powershell
-.\setup.cmd "C:\实际安装路径\python.exe"
-```
-
-在已有 Matplotlib 的环境中可以通过 `--reuse-packages` 复用本机依赖。例如，本次验收使用的本机环境可以运行 `.\setup.cmd D:\anaconda\python.exe --reuse-packages`。首次使用一般网络安装时保留默认隔离方式。
+`start.cmd` 优先使用 `.venv\Scripts\python.exe`（存在时），否则使用命令搜索路径中的 `python`。可以用 `.\start.cmd --check` 单独检查环境。
 
 ## 正式库与演示库
 
@@ -37,11 +31,7 @@
 
 SQLite 数据库保存在本机。需要留存数据时，在关闭程序后复制相应的 `.db` 文件。删除学生登录账号会保留档案与成绩。已有教学班的教师账号可以停用，以便继续查阅历史记录。
 
-## 测试与材料
-
-```powershell
-.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
-```
+## 材料
 
 - [答辩演示清单](docs/demo.md)
 - [实训报告](docs/report.md)
